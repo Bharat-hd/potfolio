@@ -1,0 +1,61 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #fbf7f2;
+    color: #241c18;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: #fbf7f2;
+    color: #241c18;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-editorial {
+    font-family: 'Newsreader', Georgia, serif;
+  }
+}
+
+/* Seamless edge blend for generated terracotta 3D studio illustration */
+.hero-art-blend {
+  mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 99%);
+  -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 99%);
+}
+
+/* Smooth infinite marquee ticker */
+@keyframes pastelMarquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.pastel-marquee {
+  animation: pastelMarquee 32s linear infinite;
+}
+.marquee-wrap:hover .pastel-marquee {
+  animation-play-state: paused;
+}
+
+/* Subtle pastel scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #fbf7f2;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 94, 55, 0.45);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #c85e37;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pastel-marquee {
+    animation: none !important;
+  }
+}
