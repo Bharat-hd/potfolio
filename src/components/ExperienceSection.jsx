@@ -6,7 +6,7 @@ export default function ExperienceSection() {
   return (
     <section
       id="experience"
-      className="w-full bg-[#F4ECE0] text-[#241C18] py-20 sm:py-28 px-6 sm:px-10 lg:px-16 xl:px-20 border-t border-[#E6D9C9]"
+      className="scroll-mt-16 w-full bg-[#F4ECE0] text-[#241C18] py-16 sm:py-24 lg:py-28 px-5 sm:px-10 lg:px-16 xl:px-20 border-t border-[#E6D9C9]"
     >
       <div className="w-full max-w-[1440px] mx-auto">
         <motion.p
@@ -14,7 +14,7 @@ export default function ExperienceSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45 }}
-          className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#6D5F56] mb-5"
+          className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#6D5F56] mb-4 sm:mb-5"
         >
           <span className="text-[#C85E37] font-semibold">(02)</span> · EXPERIENCE
         </motion.p>
@@ -24,12 +24,12 @@ export default function ExperienceSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.55 }}
-          className="font-serif text-[40px] sm:text-[54px] lg:text-[64px] leading-[1.05] tracking-[-0.025em] text-[#241C18] mb-14 sm:mb-16"
+          className="font-serif text-[34px] sm:text-[54px] lg:text-[64px] leading-[1.06] tracking-[-0.025em] text-[#241C18] mb-10 sm:mb-16"
         >
           Where I&apos;ve <span className="italic font-light text-[#C85E37]">worked</span>
         </motion.h2>
 
-        <div className="space-y-6">
+        <div className="space-y-5 sm:space-y-6">
           {experiences.map((exp, idx) => {
             const isPrimary = idx === 0;
             return (
@@ -39,7 +39,7 @@ export default function ExperienceSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: idx * 0.08 }}
-                className="p-6 sm:p-10 rounded-3xl bg-white/90 border border-[#E7DAC9] hover:border-[#DEBEA8] shadow-[0_18px_42px_-26px_rgba(36,28,24,0.14)] grid lg:grid-cols-12 gap-6 lg:gap-12 items-start transition-colors"
+                className="p-5 sm:p-8 lg:p-10 rounded-3xl bg-white/90 border border-[#E7DAC9] hover:border-[#DEBEA8] shadow-[0_18px_42px_-26px_rgba(36,28,24,0.14)] grid lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-12 items-start transition-colors"
               >
                 {/* Left Date & Role Pill */}
                 <div className="lg:col-span-4">
@@ -77,7 +77,7 @@ export default function ExperienceSection() {
 
                 {/* Right Role Details */}
                 <div className="lg:col-span-8">
-                  <h3 className="font-serif text-3xl sm:text-[38px] leading-tight text-[#241C18]">
+                  <h3 className="font-serif text-[26px] sm:text-[34px] lg:text-[38px] leading-tight text-[#241C18]">
                     {exp.role}
                   </h3>
                   <p className="font-mono text-xs tracking-[0.1em] uppercase text-[#C85E37] font-semibold mt-1.5 mb-5">

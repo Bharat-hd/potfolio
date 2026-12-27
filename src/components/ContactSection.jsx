@@ -66,30 +66,30 @@ export default function ContactSection() {
       {/* (04) Soft Pastel Lavender Pearl Certifications Band */}
       <section
         id="certifications"
-        className="w-full bg-[#F5F0F7] text-[#2A2030] py-20 sm:py-28 px-6 sm:px-10 lg:px-16 xl:px-20 border-t border-[#E5DAE9]"
+        className="scroll-mt-16 w-full bg-[#F5F0F7] text-[#2A2030] py-16 sm:py-24 lg:py-28 px-5 sm:px-10 lg:px-16 xl:px-20 border-t border-[#E5DAE9]"
       >
         <div className="w-full max-w-[1440px] mx-auto">
-          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-6 mb-12">
+          <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 sm:gap-6 mb-10 sm:mb-12">
             <div>
-              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#665672] mb-4">
+              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#665672] mb-3 sm:mb-4">
                 <span className="text-[#C85E37] font-semibold">(04)</span> · CERTIFICATIONS
               </p>
-              <h2 className="font-serif text-4xl sm:text-5xl lg:text-[54px] leading-[1.06] text-[#2A2030] whitespace-nowrap">
+              <h2 className="font-serif text-[32px] sm:text-5xl lg:text-[54px] leading-[1.08] text-[#2A2030]">
                 Verified <span className="italic font-light text-[#C85E37]">credentials</span>{' '}
-                <span className="font-mono text-sm font-semibold text-[#7A56A6] align-middle ml-1.5">
+                <span className="font-mono text-xs sm:text-sm font-semibold text-[#7A56A6] align-middle ml-1">
                   ({visibleCerts.length})
                 </span>
               </h2>
             </div>
 
-            <div className="flex flex-wrap xl:flex-nowrap gap-1 p-1.5 rounded-full bg-white border border-[#E2D6E8] shadow-sm shrink-0">
+            <div className="flex flex-wrap xl:flex-nowrap gap-1 p-1.5 rounded-2xl sm:rounded-full bg-white border border-[#E2D6E8] shadow-sm w-full lg:w-auto lg:shrink-0">
               {certTabs.map((tab) => {
                 const active = certTab === tab;
                 return (
                   <button
                     key={tab}
                     onClick={() => setCertTab(tab)}
-                    className={`relative isolate whitespace-nowrap px-3.5 py-1.5 rounded-full font-mono text-[10px] font-semibold tracking-[0.12em] uppercase transition-colors ${
+                    className={`relative isolate whitespace-nowrap px-3 sm:px-3.5 py-1.5 rounded-full font-mono text-[9.5px] sm:text-[10px] font-semibold tracking-[0.1em] sm:tracking-[0.12em] uppercase transition-colors ${
                       active ? 'text-white' : 'text-[#5C4E66] hover:text-[#2A2030]'
                     }`}
                   >
@@ -145,31 +145,31 @@ export default function ContactSection() {
       {/* (05) Warm Pastel Peach-Apricot Contact Band & Light Footer */}
       <footer
         id="contact"
-        className="w-full text-[#241C18] pt-20 sm:pt-28 pb-10 px-6 sm:px-10 lg:px-16 xl:px-20 border-t border-[#ECD8CB]"
+        className="scroll-mt-16 w-full text-[#241C18] pt-16 sm:pt-24 lg:pt-28 pb-10 px-5 sm:px-10 lg:px-16 xl:px-20 border-t border-[#ECD8CB]"
         style={{
           background:
             'linear-gradient(135deg, #FDEFE7 0%, #FAF4ED 52%, #EDF4F0 100%)',
         }}
       >
         <div className="w-full max-w-[1440px] mx-auto">
-          <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 pb-16 border-b border-[#E5D3C7] items-start">
+          <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 pb-12 sm:pb-16 border-b border-[#E5D3C7] items-start">
             <div className="lg:col-span-6">
-              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#6D5F56] mb-5">
+              <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#6D5F56] mb-4 sm:mb-5">
                 <span className="text-[#C85E37] font-semibold">(05)</span> · CONTACT
               </p>
-              <h2 className="font-serif text-4xl sm:text-6xl xl:text-[66px] leading-[1.03] tracking-[-0.025em] text-[#241C18]">
+              <h2 className="font-serif text-[34px] sm:text-6xl xl:text-[66px] leading-[1.05] tracking-[-0.025em] text-[#241C18]">
                 Let&apos;s build something{' '}
                 <span className="italic font-light text-[#C85E37]">meaningful.</span>
               </h2>
-              <p className="mt-6 text-[15px] sm:text-base leading-[1.7] text-[#5C4E45] max-w-md">
+              <p className="mt-5 sm:mt-6 text-[14.5px] sm:text-base leading-[1.7] text-[#5C4E45] max-w-md">
                 Open to Full Stack Developer opportunities, freelance React &amp; Django projects,
                 and engineering collaborations based in Pune or remote.
               </p>
 
-              <div className="mt-9 space-y-3">
-                <div className="p-4 rounded-2xl bg-white/90 border border-[#ECD8CB] flex items-center justify-between gap-4 shadow-sm">
+              <div className="mt-7 sm:mt-9 space-y-3">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-[#ECD8CB] flex items-center justify-between gap-2.5 sm:gap-4 shadow-sm">
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="h-10 w-10 rounded-xl bg-[#FDECE4] text-[#C85E37] flex items-center justify-center shrink-0">
+                    <span className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-[#FDECE4] text-[#C85E37] flex items-center justify-center shrink-0">
                       <Mail className="w-4 h-4" />
                     </span>
                     <div className="min-w-0">
@@ -178,7 +178,7 @@ export default function ContactSection() {
                       </span>
                       <a
                         href={`mailto:${profile.email}`}
-                        className="text-sm sm:text-base font-medium text-[#241C18] hover:text-[#C85E37] truncate block transition-colors"
+                        className="text-[13px] sm:text-base font-medium text-[#241C18] hover:text-[#C85E37] truncate block transition-colors"
                       >
                         {profile.email}
                       </a>
@@ -187,7 +187,7 @@ export default function ContactSection() {
                   <button
                     onClick={() => copyText(profile.email, 'email')}
                     aria-label="Copy email"
-                    className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] px-3 py-1.5 rounded-full bg-[#FBF4EE] border border-[#E5CEBF] hover:bg-[#C85E37] hover:text-white inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                    className="font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF4EE] border border-[#E5CEBF] hover:bg-[#C85E37] hover:text-white inline-flex items-center gap-1 sm:gap-1.5 shrink-0 transition-colors"
                   >
                     {copiedField === 'email' ? (
                       <>
@@ -201,18 +201,18 @@ export default function ContactSection() {
                   </button>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-white/90 border border-[#ECD8CB] flex items-center justify-between gap-4 shadow-sm">
-                  <div className="flex items-center gap-3">
-                    <span className="h-10 w-10 rounded-xl bg-[#E5F2EC] text-[#2F7A5D] flex items-center justify-center shrink-0">
+                <div className="p-3.5 sm:p-4 rounded-2xl bg-white/90 border border-[#ECD8CB] flex items-center justify-between gap-2.5 sm:gap-4 shadow-sm">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <span className="h-9 w-9 sm:h-10 sm:w-10 rounded-xl bg-[#E5F2EC] text-[#2F7A5D] flex items-center justify-center shrink-0">
                       <Phone className="w-4 h-4" />
                     </span>
-                    <div>
+                    <div className="min-w-0">
                       <span className="block font-mono text-[10px] tracking-[0.14em] uppercase text-[#7A6B61]">
                         PHONE
                       </span>
                       <a
                         href={`tel:${profile.phone.replace(/\s+/g, '')}`}
-                        className="text-sm sm:text-base font-medium text-[#241C18] hover:text-[#2F7A5D] transition-colors"
+                        className="text-[13px] sm:text-base font-medium text-[#241C18] hover:text-[#2F7A5D] transition-colors"
                       >
                         {profile.phone}
                       </a>
@@ -221,7 +221,7 @@ export default function ContactSection() {
                   <button
                     onClick={() => copyText(profile.phone, 'phone')}
                     aria-label="Copy phone"
-                    className="font-mono text-[10px] font-semibold uppercase tracking-[0.12em] px-3 py-1.5 rounded-full bg-[#FBF4EE] border border-[#E5CEBF] hover:bg-[#C85E37] hover:text-white inline-flex items-center gap-1.5 shrink-0 transition-colors"
+                    className="font-mono text-[9.5px] sm:text-[10px] font-semibold uppercase tracking-[0.1em] sm:tracking-[0.12em] px-2.5 sm:px-3 py-1.5 rounded-full bg-[#FBF4EE] border border-[#E5CEBF] hover:bg-[#C85E37] hover:text-white inline-flex items-center gap-1 sm:gap-1.5 shrink-0 transition-colors"
                   >
                     {copiedField === 'phone' ? (
                       <>
@@ -273,7 +273,7 @@ export default function ContactSection() {
             {/* Crisp White Editorial Contact Form */}
             <form
               onSubmit={handleSubmit}
-              className="lg:col-span-6 p-7 sm:p-10 rounded-3xl bg-white border border-[#ECD8CB] shadow-[0_22px_52px_-28px_rgba(200,94,55,0.18)] space-y-5"
+              className="lg:col-span-6 p-5 sm:p-8 lg:p-10 rounded-3xl bg-white border border-[#ECD8CB] shadow-[0_22px_52px_-28px_rgba(200,94,55,0.18)] space-y-5"
             >
               <div>
                 <h3 className="font-serif text-2xl sm:text-3xl text-[#241C18]">

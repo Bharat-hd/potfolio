@@ -6,14 +6,14 @@
   html {
     background-color: #fbf7f2;
     color: #241c18;
-    overflow-x: hidden;
+    overflow-x: clip;
   }
 
   body {
     font-family: 'Inter', system-ui, sans-serif;
     background-color: #fbf7f2;
-    color: #241c18;
-    overflow-x: hidden;
+    color: #241C18;
+    overflow-x: clip;
   }
 
   h1, h2, h3, .font-editorial {
@@ -27,16 +27,28 @@
   -webkit-mask-image: linear-gradient(to left, rgba(0, 0, 0, 1) 52%, rgba(0, 0, 0, 0) 99%);
 }
 
-/* Silky soft 4-edge merge — dissolves faint border lines lightly without washing out hair or shoes */
+/* Mobile-first symmetrical 4-edge merge so centered video stays balanced */
 .hero-video-merge {
   mask-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 22%, rgba(0, 0, 0, 1) 95%, rgba(0, 0, 0, 0) 100%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 6%, rgba(0, 0, 0, 1) 94%, rgba(0, 0, 0, 0) 100%);
+    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 7%, rgba(0, 0, 0, 1) 93%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 8%, rgba(0, 0, 0, 1) 92%, rgba(0, 0, 0, 0) 100%);
   mask-composite: intersect;
   -webkit-mask-image:
-    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 22%, rgba(0, 0, 0, 1) 95%, rgba(0, 0, 0, 0) 100%),
-    linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 6%, rgba(0, 0, 0, 1) 94%, rgba(0, 0, 0, 0) 100%);
+    linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 7%, rgba(0, 0, 0, 1) 93%, rgba(0, 0, 0, 0) 100%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 8%, rgba(0, 0, 0, 1) 92%, rgba(0, 0, 0, 0) 100%);
   -webkit-mask-composite: source-in;
+}
+
+/* Desktop left-edge feather into text column */
+@media (min-width: 1024px) {
+  .hero-video-merge {
+    mask-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 22%, rgba(0, 0, 0, 1) 95%, rgba(0, 0, 0, 0) 100%),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 6%, rgba(0, 0, 0, 1) 94%, rgba(0, 0, 0, 0) 100%);
+    -webkit-mask-image:
+      linear-gradient(to right, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 22%, rgba(0, 0, 0, 1) 95%, rgba(0, 0, 0, 0) 100%),
+      linear-gradient(to bottom, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 1) 6%, rgba(0, 0, 0, 1) 94%, rgba(0, 0, 0, 0) 100%);
+  }
 }
 
 /* Smooth infinite marquee ticker */

@@ -80,6 +80,15 @@ export default function ProjectsSection() {
     return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [selectedProject]);
+
   const currentIdx = selectedProject
     ? projects.findIndex((p) => p.id === selectedProject.id)
     : -1;
@@ -93,32 +102,32 @@ export default function ProjectsSection() {
   return (
     <section
       id="projects"
-      className="relative w-full bg-[#EBF2EE] text-[#1F3128] py-16 sm:py-24 px-6 sm:px-10 lg:px-16 xl:px-20 border-t border-[#D6E4DC] overflow-hidden"
+      className="relative scroll-mt-16 w-full bg-[#EBF2EE] text-[#1F3128] py-16 sm:py-24 px-5 sm:px-10 lg:px-16 xl:px-20 border-t border-[#D6E4DC] overflow-hidden"
     >
       <div className="pointer-events-none absolute top-14 right-[-6rem] h-72 w-72 rounded-full bg-[#FDECE4]/70 blur-[90px]" />
       <div className="pointer-events-none absolute bottom-10 left-[-6rem] h-72 w-72 rounded-full bg-[#EFE9F7]/70 blur-[90px]" />
 
       <div className="relative z-10 w-full max-w-[1440px] mx-auto">
         {/* Compact Header + Filter Pills + View Switcher */}
-        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-10">
+        <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-8 sm:mb-10">
           <div>
             <p className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#4B6357] mb-3">
               <span className="text-[#C85E37] font-semibold">(03)</span> · SELECTED PROJECTS
             </p>
-            <h2 className="font-serif text-[36px] sm:text-[48px] lg:text-[54px] leading-[1.04] tracking-[-0.025em] text-[#1F3128]">
+            <h2 className="font-serif text-[34px] sm:text-[48px] lg:text-[54px] leading-[1.05] tracking-[-0.025em] text-[#1F3128]">
               Things I&apos;ve <span className="italic font-light text-[#C85E37]">built</span>
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
-            <div className="flex flex-wrap items-center gap-1 p-1 rounded-full bg-white/95 border border-[#D4E2DA] shadow-sm">
+          <div className="flex flex-wrap items-center justify-between sm:justify-start gap-2.5">
+            <div className="flex flex-wrap items-center gap-1 p-1 rounded-2xl sm:rounded-full bg-white/95 border border-[#D4E2DA] shadow-sm">
               {filters.map((f) => {
                 const isActive = activeFilter === f.id;
                 return (
                   <button
                     key={f.id}
                     onClick={() => setActiveFilter(f.id)}
-                    className={`relative isolate whitespace-nowrap px-3.5 py-1.5 rounded-full font-mono text-[11px] font-semibold tracking-[0.1em] transition-colors ${
+                    className={`relative isolate whitespace-nowrap px-2.5 sm:px-3.5 py-1.5 rounded-full font-mono text-[10px] sm:text-[11px] font-semibold tracking-[0.08em] sm:tracking-[0.1em] transition-colors ${
                       isActive ? 'text-white' : 'text-[#445C50] hover:text-[#1F3128]'
                     }`}
                   >
@@ -327,7 +336,7 @@ export default function ProjectsSection() {
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 320, damping: 32 }}
               onClick={(e) => e.stopPropagation()}
-              className="w-full max-w-2xl h-full overflow-y-auto bg-[#FBF7F2] text-[#241C18] border-l border-[#E7DAD0] p-6 sm:p-10 shadow-2xl flex flex-col"
+              className="w-full max-w-2xl h-full overflow-y-auto bg-[#FBF7F2] text-[#241C18] border-l border-[#E7DAD0] p-5 sm:p-10 shadow-2xl flex flex-col"
             >
               <div className="flex items-start justify-between gap-4 pb-5 border-b border-[#E7DAD0]">
                 <div>
@@ -443,18 +452,18 @@ export default function ProjectsSection() {
                 </div>
               )}
 
-              <div className="mt-auto pt-5 border-t border-[#E7DAD0] flex items-center justify-between gap-3">
+              <div className="mt-auto pt-5 border-t border-[#E7DAD0] flex items-center justify-between gap-2.5 sm:gap-3">
                 <button
                   onClick={() => goProject(-1)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white border border-[#E5D5C8] hover:border-[#C85E37] hover:text-[#C85E37] font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2.5 rounded-full bg-white border border-[#E5D5C8] hover:border-[#C85E37] hover:text-[#C85E37] font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider transition-colors whitespace-nowrap"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" /> Previous
+                  <ArrowLeft className="w-3.5 h-3.5 shrink-0" /> Previous
                 </button>
                 <button
                   onClick={() => goProject(1)}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-[#C85E37] hover:bg-[#AD4B28] text-white font-mono text-[11px] font-semibold uppercase tracking-wider transition-colors"
+                  className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-4 py-2.5 rounded-full bg-[#C85E37] hover:bg-[#AD4B28] text-white font-mono text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider transition-colors whitespace-nowrap"
                 >
-                  Next Project <ArrowRight className="w-3.5 h-3.5" />
+                  Next Project <ArrowRight className="w-3.5 h-3.5 shrink-0" />
                 </button>
               </div>
             </motion.div>

@@ -27,7 +27,7 @@ export default function AboutSection({ portraitSrc }) {
   return (
     <section
       id="about"
-      className="relative w-full bg-[#FBF7F2] text-[#241C18] overflow-hidden"
+      className="relative scroll-mt-16 w-full bg-[#FBF7F2] text-[#241C18] overflow-hidden"
     >
       {/* Delicate Pastel Tech Ticker Ribbon */}
       <div className="w-full bg-[#F7ECE4] border-b border-[#E8D7CB] py-3.5 overflow-hidden marquee-wrap">
@@ -48,13 +48,13 @@ export default function AboutSection({ portraitSrc }) {
       <div className="pointer-events-none absolute -top-24 right-[-6rem] h-80 w-80 rounded-full bg-[#FCE9DE]/70 blur-[90px]" />
       <div className="pointer-events-none absolute bottom-12 left-[-5rem] h-72 w-72 rounded-full bg-[#E5F1EA]/80 blur-[90px]" />
 
-      <div className="relative z-10 w-full max-w-[1440px] mx-auto py-20 sm:py-28 px-6 sm:px-10 lg:px-16 xl:px-20">
+      <div className="relative z-10 w-full max-w-[1440px] mx-auto py-16 sm:py-24 lg:py-28 px-5 sm:px-10 lg:px-16 xl:px-20">
         <motion.p
           initial={{ opacity: 0, y: 12 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.45 }}
-          className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#6D5F56] mb-5"
+          className="font-mono text-[11px] font-medium tracking-[0.18em] uppercase text-[#6D5F56] mb-4 sm:mb-5"
         >
           <span className="text-[#C85E37] font-semibold">(01)</span> · ABOUT
         </motion.p>
@@ -64,7 +64,7 @@ export default function AboutSection({ portraitSrc }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6 }}
-          className="font-serif text-[36px] sm:text-[50px] lg:text-[62px] leading-[1.08] tracking-[-0.025em] text-[#241C18] max-w-5xl mb-14 sm:mb-16"
+          className="font-serif text-[31px] sm:text-[50px] lg:text-[62px] leading-[1.1] sm:leading-[1.08] tracking-[-0.025em] text-[#241C18] max-w-5xl mb-10 sm:mb-16"
         >
           I care about the details — from clean{' '}
           <span className="italic font-light text-[#C85E37]">Django</span> APIs to the last
@@ -72,7 +72,7 @@ export default function AboutSection({ portraitSrc }) {
         </motion.h2>
 
         {/* Attractive Pastel Impact Stats Strip */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-16">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-12 sm:mb-16">
           {[
             { ...stats[0], bg: 'bg-[#FDEFE7] border-[#F0D6C6]', accent: 'text-[#C85E37]' },
             { ...stats[1], bg: 'bg-[#EAF3EE] border-[#CFE2D7]', accent: 'text-[#316B53]' },
@@ -85,26 +85,26 @@ export default function AboutSection({ portraitSrc }) {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.45, delay: idx * 0.06 }}
-              className={`p-5 sm:p-6 rounded-2xl border ${stat.bg} hover:-translate-y-1 transition-transform`}
+              className={`p-4 sm:p-6 rounded-2xl border ${stat.bg} hover:-translate-y-1 transition-transform`}
             >
               <div className="flex items-baseline gap-1">
-                <span className={`font-serif text-4xl sm:text-5xl font-medium ${stat.accent}`}>
+                <span className={`font-serif text-[34px] sm:text-5xl font-medium ${stat.accent}`}>
                   {stat.value}
                 </span>
                 {stat.suffix && (
-                  <span className="font-mono text-xs font-bold uppercase text-[#5C4E45]">
+                  <span className="font-mono text-[11px] sm:text-xs font-bold uppercase text-[#5C4E45]">
                     {stat.suffix}
                   </span>
                 )}
               </div>
-              <p className="text-sm font-semibold text-[#241C18] mt-1">{stat.label}</p>
-              <p className="text-xs text-[#6D5F56] mt-0.5">{stat.detail}</p>
+              <p className="text-[13px] sm:text-sm font-semibold text-[#241C18] mt-1">{stat.label}</p>
+              <p className="text-[11px] sm:text-xs text-[#6D5F56] mt-0.5 leading-snug">{stat.detail}</p>
             </motion.div>
           ))}
         </div>
 
         {/* Two-Column Split */}
-        <div className="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+        <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
           {/* Left Portrait Frame */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -113,7 +113,7 @@ export default function AboutSection({ portraitSrc }) {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5"
           >
-            <div className="p-3 rounded-3xl bg-white border border-[#E9DDD4] shadow-[0_20px_50px_-28px_rgba(36,28,24,0.16)] max-w-[440px]">
+            <div className="p-2.5 sm:p-3 rounded-3xl bg-white border border-[#E9DDD4] shadow-[0_20px_50px_-28px_rgba(36,28,24,0.16)] max-w-[440px] mx-auto lg:mx-0">
               <div className="relative aspect-[4/5] w-full rounded-2xl overflow-hidden bg-[#F5E6DC]">
                 {portraitSrc ? (
                   <img
@@ -128,7 +128,7 @@ export default function AboutSection({ portraitSrc }) {
                 )}
               </div>
 
-              <div className="px-2 pt-4 pb-1 flex items-center justify-between gap-2 font-mono text-[10px] tracking-[0.14em] uppercase text-[#6D5F56]">
+              <div className="px-2 pt-3.5 pb-1 flex flex-wrap items-center justify-between gap-2 font-mono text-[9.5px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#6D5F56]">
                 <span>{profile.shortLocation}</span>
                 <span className="text-[#C85E37] font-semibold">English · Hindi · Marathi</span>
               </div>
@@ -141,9 +141,9 @@ export default function AboutSection({ portraitSrc }) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.55, delay: 0.08 }}
-            className="lg:col-span-7 space-y-12"
+            className="lg:col-span-7 space-y-10 sm:space-y-12"
           >
-            <div className="space-y-5 text-[16px] sm:text-[17px] leading-[1.74] text-[#4A3F38] max-w-2xl">
+            <div className="space-y-4 sm:space-y-5 text-[15px] sm:text-[17px] leading-[1.72] text-[#4A3F38] max-w-2xl">
               <p>
                 I&apos;m a <strong className="font-semibold text-[#241C18]">Full Stack Developer</strong>{' '}
                 with 1.5 years of hands-on experience designing, building, and maintaining scalable
@@ -161,7 +161,7 @@ export default function AboutSection({ portraitSrc }) {
             </div>
 
             {/* Pastel Core Stack Table */}
-            <div className="p-6 sm:p-7 rounded-3xl bg-white border border-[#EAE0D7] shadow-sm">
+            <div className="p-5 sm:p-7 rounded-3xl bg-white border border-[#EAE0D7] shadow-sm">
               <h3 className="font-mono text-[11px] font-semibold tracking-[0.18em] uppercase text-[#C85E37] mb-5">
                 Core Stack
               </h3>

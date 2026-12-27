@@ -237,10 +237,10 @@ export default function HeroVideoPlayer({ src, poster }) {
         initial={{ opacity: 0, x: 16 }}
         animate={{ opacity: 1, x: 0 }}
         transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-        className="relative w-full flex justify-end select-none"
+        className="relative w-full flex justify-center lg:justify-start select-none"
       >
-        {/* Clean taller native 16:9 video — zero border, zero orange haze on hair/shoes */}
-        <div className="relative w-full lg:w-[120%] xl:w-[126%] lg:-mr-[9%] xl:-mr-[12%] aspect-video hero-video-merge overflow-hidden shrink-0">
+        {/* Centered balanced 16:9 video on mobile; extends cleanly RIGHT on desktop without overlapping text/icons */}
+        <div className="relative w-full max-w-[540px] mx-auto lg:max-w-none lg:mx-0 lg:w-[110%] xl:w-[114%] lg:-mr-[10%] xl:-mr-[14%] aspect-video hero-video-merge overflow-hidden shrink-0 rounded-2xl lg:rounded-none">
           <video
             ref={videoRef}
             src={src}
@@ -254,10 +254,10 @@ export default function HeroVideoPlayer({ src, poster }) {
             className="w-full h-full object-cover object-center cursor-pointer block [filter:brightness(1.06)_contrast(1.05)_saturate(1.12)_hue-rotate(-4deg)]"
           />
 
-          {/* Very light left-edge terracotta feather (keeps border shadow airy & zero dark band) */}
+          {/* Left-edge terracotta feather only on desktop where video meets text column */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-[16%]"
+            className="hidden lg:block pointer-events-none absolute inset-y-0 left-0 w-[16%]"
             style={{
               background:
                 'linear-gradient(90deg, rgba(181,84,47,0.55) 0%, rgba(181,84,47,0.18) 50%, rgba(181,84,47,0) 100%)',
@@ -272,7 +272,7 @@ export default function HeroVideoPlayer({ src, poster }) {
             onClick={toggleSound}
             aria-label={isMuted ? 'Unmute hero video' : 'Mute hero video'}
             title={isMuted ? 'Turn sound on' : 'Mute sound'}
-            className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 z-20 p-2.5 rounded-full bg-[#241C18]/35 hover:bg-[#241C18]/65 border border-white/20 backdrop-blur-md text-[#FAF7F2]/85 hover:text-[#FAF7F2] opacity-75 hover:opacity-100 transition-all duration-300"
+            className="absolute bottom-2.5 right-2.5 sm:bottom-4 sm:right-4 z-20 p-2 sm:p-2.5 rounded-full bg-[#241C18]/45 hover:bg-[#241C18]/70 border border-white/25 backdrop-blur-md text-[#FAF7F2]/90 hover:text-[#FAF7F2] opacity-85 hover:opacity-100 transition-all duration-300"
           >
             {isMuted ? (
               <VolumeX className="w-3.5 h-3.5 shrink-0" />
@@ -312,25 +312,25 @@ export default function HeroVideoPlayer({ src, poster }) {
                   transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
                   className="relative z-10 flex flex-col items-center max-w-[560px]"
                 >
-                  <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/25 backdrop-blur-md shadow-sm mb-7">
-                    <span className="relative flex h-2 w-2">
+                  <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 px-3 sm:px-3.5 py-1.5 rounded-full bg-white/12 border border-white/25 backdrop-blur-md shadow-sm mb-6 sm:mb-7 max-w-full">
+                    <span className="relative flex h-2 w-2 shrink-0">
                       <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#C8F169] opacity-80" />
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-[#C8F169]" />
                     </span>
-                    <span className="font-mono text-[10.5px] sm:text-[11px] font-medium tracking-[0.18em] uppercase text-[#FAF7F2]">
+                    <span className="font-mono text-[9.5px] sm:text-[11px] font-medium tracking-[0.12em] sm:tracking-[0.18em] uppercase text-[#FAF7F2]">
                       {profile.role}
                     </span>
                     <span className="text-white/35">·</span>
-                    <span className="font-mono text-[10px] tracking-[0.14em] uppercase text-[#FFE5D6]">
+                    <span className="font-mono text-[9.5px] sm:text-[10px] tracking-[0.12em] sm:tracking-[0.14em] uppercase text-[#FFE5D6]">
                       {profile.shortLocation}
                     </span>
                   </div>
 
-                  <div className="flex flex-wrap items-baseline justify-center gap-x-4 gap-y-1">
-                    <h1 className="font-serif font-normal text-[58px] sm:text-[80px] leading-[0.94] tracking-[-0.032em] text-[#FAF7F2]">
+                  <div className="flex flex-wrap items-baseline justify-center gap-x-3 sm:gap-x-4 gap-y-1">
+                    <h1 className="font-serif font-normal text-[50px] sm:text-[80px] leading-[0.94] tracking-[-0.032em] text-[#FAF7F2]">
                       {profile.firstName}
                     </h1>
-                    <span className="font-serif italic font-light text-[30px] sm:text-[42px] text-[#FFE3D3]/90 tracking-[-0.02em]">
+                    <span className="font-serif italic font-light text-[26px] sm:text-[42px] text-[#FFE3D3]/90 tracking-[-0.02em]">
                       {profile.lastName}
                     </span>
                   </div>

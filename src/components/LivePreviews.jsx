@@ -196,7 +196,7 @@ export function WorkflowPreview({ compact = false }) {
               >
                 {isDone ? <Check className="w-3.5 h-3.5" /> : `0${idx + 1}`}
               </motion.span>
-              <span className={`font-mono text-[9px] font-semibold ${isCurrent ? 'text-[#483266]' : 'text-[#7A6B85]'}`}>
+              <span className={`font-mono text-[8.5px] sm:text-[9px] font-semibold truncate max-w-full ${isCurrent ? 'text-[#483266]' : 'text-[#7A6B85]'}`}>
                 {step.name}
               </span>
             </button>
@@ -367,11 +367,11 @@ export function AiCrmPreview({ compact = false }) {
 
       <div className={`${compact ? 'space-y-1.5 my-1' : 'space-y-2.5 my-4'}`}>
         {active.metrics.map((m) => (
-          <div key={m.k} className="grid grid-cols-12 items-center gap-2">
-            <span className="col-span-3 font-mono text-[9.5px] font-semibold text-[#4E6358] truncate">
+          <div key={m.k} className="flex items-center gap-2.5">
+            <span className="w-[70px] sm:w-[76px] shrink-0 font-mono text-[9.5px] font-semibold text-[#4E6358] truncate">
               {m.k}
             </span>
-            <div className="col-span-7 h-2 rounded-full bg-[#EFF5F1] overflow-hidden">
+            <div className="flex-1 min-w-0 h-2 rounded-full bg-[#EFF5F1] overflow-hidden">
               <motion.div
                 key={`${activeId}-${m.k}`}
                 initial={{ width: 0 }}
@@ -380,7 +380,7 @@ export function AiCrmPreview({ compact = false }) {
                 className={`h-full rounded-full ${m.bar}`}
               />
             </div>
-            <span className="col-span-2 text-right font-mono text-[9.5px] font-bold text-[#1F3128] tabular-nums">
+            <span className="w-[46px] shrink-0 text-right font-mono text-[9.5px] font-bold text-[#1F3128] tabular-nums whitespace-nowrap">
               {m.v}
             </span>
           </div>
@@ -494,11 +494,11 @@ export function RenewablePreview({ compact = false }) {
 
       <div className={`${compact ? 'space-y-1.5 my-1' : 'space-y-2.5 my-4'}`}>
         {active.stats.map((m) => (
-          <div key={m.k} className="grid grid-cols-12 items-center gap-2">
-            <span className="col-span-3 font-mono text-[9.5px] font-semibold text-[#5E523D] truncate">
+          <div key={m.k} className="flex items-center gap-2.5">
+            <span className="w-[70px] sm:w-[76px] shrink-0 font-mono text-[9.5px] font-semibold text-[#5E523D] truncate">
               {m.k}
             </span>
-            <div className="col-span-7 h-2 rounded-full bg-[#FBF5E6] overflow-hidden">
+            <div className="flex-1 min-w-0 h-2 rounded-full bg-[#FBF5E6] overflow-hidden">
               <motion.div
                 key={`${activeId}-${m.k}`}
                 initial={{ width: 0 }}
@@ -507,7 +507,7 @@ export function RenewablePreview({ compact = false }) {
                 className={`h-full rounded-full ${m.bar}`}
               />
             </div>
-            <span className="col-span-2 text-right font-mono text-[9.5px] font-bold text-[#241C18] tabular-nums">
+            <span className="w-[46px] shrink-0 text-right font-mono text-[9.5px] font-bold text-[#241C18] tabular-nums whitespace-nowrap">
               {m.v}
             </span>
           </div>
