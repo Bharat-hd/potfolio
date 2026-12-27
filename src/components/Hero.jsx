@@ -10,6 +10,8 @@ import {
   Mail,
 } from 'lucide-react';
 import heroArt from '../assets/hero-3d-dev.jpg';
+import heroVideo from '../assets/hi.mp4';
+import HeroVideoPlayer from './HeroVideoPlayer';
 import { profile } from '../data/portfolioData';
 
 const dynamicWords = ['scalable', 'reliable', 'modern', 'real-time'];
@@ -53,26 +55,10 @@ export default function Hero() {
       <div className="pointer-events-none absolute -top-32 -left-24 h-[460px] w-[460px] rounded-full bg-[#E59268]/22 blur-[110px]" />
       <div className="pointer-events-none absolute bottom-10 left-[18%] h-[320px] w-[320px] rounded-full bg-[#F5B996]/14 blur-[100px]" />
 
-      {/* Seamless 3D Developer Illustration Anchored Right */}
-      <motion.div
-        initial={{ opacity: 0, x: 24 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        className="hidden lg:flex items-end justify-end absolute right-0 bottom-0 top-0 w-[60%] xl:w-[58%] pointer-events-none select-none overflow-hidden"
-      >
-        <motion.img
-          animate={{ y: [0, -5, 0] }}
-          transition={{ duration: 7, repeat: Infinity, ease: 'easeInOut' }}
-          src={heroArt}
-          alt="3D illustration of Bharat Sharma standing beside dual-monitor coding desk"
-          className="h-full w-auto max-w-none object-contain object-right-bottom hero-art-blend"
-        />
-      </motion.div>
-
-      {/* Main Content Container */}
+      {/* Main Content Container: Clean Aligned 12-Col Grid */}
       <div className="relative z-10 w-full flex-1 flex flex-col justify-center px-6 sm:px-10 lg:px-16 xl:px-20 pt-24 pb-10">
-        <div className="w-full max-w-[1440px] mx-auto">
-          <div className="max-w-[580px] xl:max-w-[620px]">
+        <div className="w-full max-w-[1440px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 xl:gap-14 items-center">
+          <div className="lg:col-span-5 max-w-[520px]">
             {/* Refined Glass Eyebrow Pill */}
             <motion.div
               initial={{ opacity: 0, y: 14 }}
@@ -100,10 +86,10 @@ export default function Hero() {
               transition={{ duration: 0.65, delay: 0.06 }}
               className="flex flex-wrap items-baseline gap-x-4 gap-y-1"
             >
-              <h1 className="font-serif font-normal text-[68px] sm:text-[92px] xl:text-[108px] leading-[0.94] tracking-[-0.032em] text-[#FAF7F2]">
+              <h1 className="font-serif font-normal text-[64px] sm:text-[84px] xl:text-[98px] leading-[0.94] tracking-[-0.032em] text-[#FAF7F2]">
                 {profile.firstName}
               </h1>
-              <span className="font-serif italic font-light text-[34px] sm:text-[46px] xl:text-[54px] text-[#FFE3D3]/90 tracking-[-0.02em]">
+              <span className="font-serif italic font-light text-[32px] sm:text-[42px] xl:text-[50px] text-[#FFE3D3]/90 tracking-[-0.02em]">
                 {profile.lastName}
               </span>
             </motion.div>
@@ -116,7 +102,7 @@ export default function Hero() {
               className="origin-left h-[1.5px] w-16 bg-gradient-to-r from-[#FFE3D3] to-transparent my-6"
             />
 
-            {/* Polished Subheadline with Rotating Italic Word */}
+            {/* Polished Subheadline with Rotating Italic Word (natural tight spacing) */}
             <motion.h2
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
@@ -124,15 +110,15 @@ export default function Hero() {
               className="font-serif font-normal text-[27px] sm:text-[36px] xl:text-[40px] leading-[1.2] tracking-[-0.015em] text-[#FAF7F2]"
             >
               Building{' '}
-              <span className="inline-flex items-baseline relative min-w-[3.4em]">
+              <span className="inline-grid items-baseline align-baseline overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={dynamicWords[wordIdx]}
-                    initial={{ y: 12, opacity: 0 }}
+                    initial={{ y: 14, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -12, opacity: 0 }}
+                    exit={{ y: -14, opacity: 0 }}
                     transition={{ duration: 0.28 }}
-                    className="italic font-light text-[#FFE3D3] border-b border-[#FFE3D3]/45 pb-0.5"
+                    className="italic font-light text-[#FFE3D3] border-b border-[#FFE3D3]/45 pb-0.5 whitespace-nowrap"
                   >
                     {dynamicWords[wordIdx]}
                   </motion.span>
@@ -218,19 +204,11 @@ export default function Hero() {
               </div>
             </motion.div>
 
-            {/* Mobile / Tablet Inline 3D Illustration */}
-            <motion.div
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.34 }}
-              className="lg:hidden mt-8 aspect-[4/4.3] max-w-sm rounded-2xl overflow-hidden border border-[#FAF7F2]/20"
-            >
-              <img
-                src={heroArt}
-                alt="3D illustration of Bharat Sharma at coding desk"
-                className="w-full h-full object-cover object-top"
-              />
-            </motion.div>
+          </div>
+
+          {/* Right Column: Crisp Zero-Shadow 16:9 Hero Video aligned to grid */}
+          <div className="lg:col-span-7 w-full">
+            <HeroVideoPlayer src={heroVideo} poster={heroArt} />
           </div>
         </div>
       </div>
